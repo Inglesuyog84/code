@@ -1,77 +1,46 @@
-#include <iostream>
+#include<iostream>
 using namespace std;
 
 class Complex {
 private:
-    double* real;
-    double* imag;
+    int real, imag;
 
 public:
+
     // Constructor
-    Complex(double r = 0, double i = 0) {
-        real = new double(r);
-        imag = new double(i);
+    Complex(int r = 0, int i = 0) {
+        real = r;
+        imag = i;
     }
 
-    // Copy Constructor (deep copy)
-    Complex(const Complex& c) {
-        real = new double(*c.real);
-        imag = new double(*c.imag);
-    }
+    // Operator Overloading
+    Complex operator + (Complex c) {
 
-    // Assignment Operator (deep copy)
-    Complex& operator=(const Complex& c) {
-        if (this != &c) {
-            *real = *c.real;
-            *imag = *c.imag;
-        }
-        return *this;
-    }
+        Complex temp;
 
-    // Operator +
-    Complex operator+(const Complex& c) const {
-        return Complex(*real + *c.real, *imag + *c.imag);
-    }
+        temp.real = real + c.real;
+        temp.imag = imag + c.imag;
 
-    // Operator -
-    Complex operator-(const Complex& c) const {
-        return Complex(*real - *c.real, *imag - *c.imag);
-    }
-
-    // Operator *
-    Complex operator*(const Complex& c) const {
-        double r = (*real * *c.real) - (*imag * *c.imag);
-        double i = (*real * *c.imag) + (*imag * *c.real);
-        return Complex(r, i);
+        return temp;
     }
 
     // Display
-    void display() const {
-        cout << *real << " + " << *imag << "i" << endl;
-    }
-
-    // Destructor
-    ~Complex() {
-        delete real;
-        delete imag;
+    void display() {
+        cout << real << " + " << imag << "i" << endl;
     }
 };
 
 int main() {
-    Complex c1(2, 3), c2(4, 5);
 
-    Complex sum  = c1 + c2;
-    Complex diff = c1 - c2;
-    Complex prod = c1 * c2;
+    Complex c1(2, 3);
+    Complex c2(4, 5);
 
-    cout << "Addition: ";
-    sum.display();
+    Complex c3;
 
-    cout << "Subtraction: ";
-    diff.display();
+    c3 = c1 + c2;
 
-    cout << "Multiplication: ";
-    prod.display();
+    cout << "Result: ";
+    c3.display();
 
     return 0;
 }
