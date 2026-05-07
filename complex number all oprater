@@ -1,0 +1,89 @@
+#include<iostream>
+using namespace std;
+
+class Complex {
+
+private:
+    int *real, *imag;
+
+public:
+
+    // Constructor
+    Complex(int r = 0, int i = 0) {
+
+        real = new int;
+        imag = new int;
+
+        *real = r;
+        *imag = i;
+    }
+
+    // Operator +
+    Complex operator + (Complex c) {
+
+        Complex temp;
+
+        *temp.real = *real + *c.real;
+        *temp.imag = *imag + *c.imag;
+
+        return temp;
+    }
+
+    // Operator -
+    Complex operator - (Complex c) {
+
+        Complex temp;
+
+        *temp.real = *real - *c.real;
+        *temp.imag = *imag - *c.imag;
+
+        return temp;
+    }
+
+    // Operator *
+    Complex operator * (Complex c) {
+
+        Complex temp;
+
+        *temp.real = (*real * *c.real) - (*imag * *c.imag);
+        *temp.imag = (*real * *c.imag) + (*imag * *c.real);
+
+        return temp;
+    }
+
+    // Display
+    void display() {
+
+        cout << *real << " + " << *imag << "i" << endl;
+    }
+
+    // Destructor
+    ~Complex() {
+
+        delete real;
+        delete imag;
+    }
+};
+
+int main() {
+
+    Complex c1(2, 3);
+    Complex c2(4, 5);
+
+    Complex sum, sub, mul;
+
+    sum = c1 + c2;
+    sub = c1 - c2;
+    mul = c1 * c2;
+
+    cout << "Addition: ";
+    sum.display();
+
+    cout << "Subtraction: ";
+    sub.display();
+
+    cout << "Multiplication: ";
+    mul.display();
+
+    return 0;
+}
